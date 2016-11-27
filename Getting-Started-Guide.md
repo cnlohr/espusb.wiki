@@ -47,24 +47,33 @@ wget --content-disposition "http://bbs.espressif.com/download/file.php?id=1046"
 unzip ESP8266_NONOS_SDK_V1.5.1_16_01_08.zip
 ```
 
-
 ## Building under a docker container
+
+**First install Docker and git on your system (and updated)**
+
 [Ubuntu docker, docker-esp-sdk](https://github.com/T-vK/docker-esp-sdk)
 This one worked for me:
-**First install Docker and git on your system**
+
 
 Place it in a docker
-`git clone https://github.com/T-vK/docker-esp-sdk.git`
-`cd docker-esp-sdk`
-`sudo docker build -t tavk/esp-sdk:0.1.0 .`
+`git clone https://github.com/T-vK/docker-esp-sdk.git
+ cd docker-esp-sdk
+ sudo docker build -t tavk/esp-sdk:0.1.0 .
+`
+ `
 docker run -it -u root tavk/esp-sdk:0.1.0 bash
+`
 
 Run the docker in the Terminal:
-`docker run -it -u root tavk/esp-sdk:0.1.0 bash`
+`
+docker run -it -u root tavk/esp-sdk:0.1.0 bash
+`
 
 Export the SDK var:
-`export ESP_ROOT=/home/esp/esp-open-sdk/`
 
+`
+export ESP_ROOT=/home/esp/esp-open-sdk/
+`
 
 Replace "esp8266" with "/home/esp/" in the Makefile. I'm not sure, if it worked without editing it..
 
