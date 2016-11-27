@@ -50,7 +50,7 @@ unzip ESP8266_NONOS_SDK_V1.5.1_16_01_08.zip
 
 ## Building under a docker container
 [Ubuntu docker, docker-esp-sdk](https://github.com/T-vK/docker-esp-sdk)
-Testing now
+, Testing now
 
 [Ubuntu docker, esp8266-docker-buildbox](https://github.com/zoobab/esp8266-docker-buildbox/blob/master/Dockerfile)
 
