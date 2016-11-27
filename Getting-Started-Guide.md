@@ -60,21 +60,22 @@ Place it in a docker
  cd docker-esp-sdk
  sudo docker build -t tavk/esp-sdk:0.1.0 .
 `
+   
  `
 docker run -it -u root tavk/esp-sdk:0.1.0 bash
 `
-
+   
 Run the docker in the Terminal:
 `
 docker run -it -u root tavk/esp-sdk:0.1.0 bash
 `
-
+  
 Export the SDK var:
 
 `
 export ESP_ROOT=/home/esp/esp-open-sdk/
 `
-
+  
 Replace "esp8266" with "/home/esp/" in the Makefile. I'm not sure, if it worked without editing it..
 
 Other dockers:
