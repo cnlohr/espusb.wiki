@@ -1,5 +1,11 @@
 Welcome to the espusb wiki!
 
+##Table of Content
+- [Current Status](https://github.com/cnlohr/espusb/wiki#current-status)
+- [What is ESPUSB?](https://github.com/cnlohr/espusb/wiki#what-is-espusb)
+- [Features](https://github.com/cnlohr/espusb/wiki#features)
+- [Where to go from here?](https://github.com/cnlohr/espusb/wiki#where-to-go-from-here)
+
 ##Current Status
 
 - Serial over ESPUSB (https://github.com/cnlohr/espusb/issues/13)
