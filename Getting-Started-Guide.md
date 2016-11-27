@@ -2,6 +2,8 @@
 - Building the toolchain
   - [Building under Espressif SDK](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-the-toolchain)
   - [Building under Docker container](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-under-a-docker-container)
+- Building esp82xx
+- Building espusb
 
 ##Building the toolchain
 
