@@ -1,2 +1,45 @@
 ##Getting Started with ESPUSB
 
+This tutorial assumes that you haven't compiled your toolchains yet and it is a good start for new beginners. Also, this tutorial assumes that you're using Linux (in my case Ubuntu 16.04) but it should work on any Linux system.
+
+###Building the toolchain
+
+This tutorial is taken from [https://github.com/pfalcon/esp-open-sdk](https://github.com/pfalcon/esp-open-sdk), please consider using their tutorial to build the complete toolchain, it provides more options like building SDK with less binary blobs. 
+
+I used Ubuntu 16.04, so the installation
+
+```
+$ sudo apt-get install make unrar autoconf automake libtool gcc g++ gperf \
+    flex bison texinfo gawk ncurses-dev libexpat-dev python-dev python python-serial \
+    sed git unzip bash help2man wget bzip2
+```
+
+Later Debian/Ubuntu versions may require:
+
+```
+$ sudo apt-get install libtool-bin
+```
+
+Create an esp8266 folder, just to be neat:
+
+```
+mkdir ~/esp8266/
+cd ~/esp8266/
+```
+
+Git clone the esp-open-sdk and make it:
+
+```
+git clone --recursive https://github.com/pfalcon/esp-open-sdk.git
+cd esp-open-sdk/
+make
+cd ..
+```
+
+Download the ESP8266 nonos sdk v1.5.1 from espressif:
+
+```
+wget --content-disposition "http://bbs.espressif.com/download/file.php?id=1046"
+unzip ESP8266_NONOS_SDK_V1.5.1_16_01_08.zip
+```
+
