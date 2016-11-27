@@ -1,3 +1,7 @@
+##Table of Content
+- Getting Started with ESPUSB
+  - [Building the toolchain](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-the-toolchain)
+
 ##Getting Started with ESPUSB
 
 This tutorial assumes that you haven't compiled your toolchains yet and it is a good start for new beginners. Also, this tutorial assumes that you're using Linux (in my case Ubuntu 16.04) but it should work on any Linux system.
