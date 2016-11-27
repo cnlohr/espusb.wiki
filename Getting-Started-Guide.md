@@ -56,16 +56,19 @@ This one worked for me:
 
 
 Place it in a docker
+
 `git clone https://github.com/T-vK/docker-esp-sdk.git
+
  cd docker-esp-sdk
+
  sudo docker build -t tavk/esp-sdk:0.1.0 .
 `
-   
+,
  `
 docker run -it -u root tavk/esp-sdk:0.1.0 bash
 `
    
-Run the docker in the Terminal:
+**Run the docker in the Terminal:**
 `
 docker run -it -u root tavk/esp-sdk:0.1.0 bash
 `
