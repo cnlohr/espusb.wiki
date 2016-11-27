@@ -4,6 +4,7 @@
   - [Building under Docker container](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-under-a-docker-container)
 - Building esp82xx
 - Building espusb
+- Run HID example
 
 ##Building the toolchain
 
