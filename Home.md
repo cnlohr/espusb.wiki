@@ -2,9 +2,9 @@ Welcome to the espusb wiki!
 
 ##Current Status
 
-Serial over ESPUSB (https://github.com/cnlohr/espusb/issues/13)
-Joystick over ESPUSB (https://github.com/cnlohr/espusb/issues/12)
-ESP32? (https://github.com/cnlohr/espusb/issues/14)
+- Serial over ESPUSB (https://github.com/cnlohr/espusb/issues/13)
+- Joystick over ESPUSB (https://github.com/cnlohr/espusb/issues/12)
+- ESP32? (https://github.com/cnlohr/espusb/issues/14)
 
 ##What is ESPUSB?
 
