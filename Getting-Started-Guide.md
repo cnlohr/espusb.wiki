@@ -57,20 +57,26 @@ This one worked for me:
 
 Place it in a docker
 
-``git clone https://github.com/T-vK/docker-esp-sdk.git
+```
+ git clone https://github.com/T-vK/docker-esp-sdk.git
 
  cd docker-esp-sdk
 
- sudo docker build -t tavk/esp-sdk:0.1.0``
+ sudo docker build -t tavk/esp-sdk:0.1.0
+```
  
 **Run it:**
 
-``docker run -it tavk/esp-sdk:0.1.0 bash``
+```
+docker run -it tavk/esp-sdk:0.1.0 bash
+```
    
   
 **Export the SDK var:**
 
-``export ESP_ROOT=/home/esp/esp-open-sdk/``
+```
+export ESP_ROOT=/home/esp/esp-open-sdk/
+```
   
 Replace "esp8266" with "/home/esp/" in the Makefile. I'm not sure, if it worked without editing it..
 
