@@ -1,6 +1,7 @@
 ##Table of Content
 - Getting Started with ESPUSB
   - [Building the toolchain](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-the-toolchain)
+  - [Building under docker container](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-under-a-docker-container)
 
 ##Getting Started with ESPUSB
 
