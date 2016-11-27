@@ -77,8 +77,16 @@ docker run -it tavk/esp-sdk:0.1.0 bash
 ```
 export ESP_ROOT=/home/esp/esp-open-sdk/
 ```
+
+```
+git clone https://github.com/cnlohr.git
+make all
+```
   
 Replace "esp8266" with "/home/esp/" in the Makefile. I'm not sure, if it worked without editing it..
+
+
+
 
 Other dockers:
 [Ubuntu docker, esp8266-docker-buildbox](https://github.com/zoobab/esp8266-docker-buildbox/blob/master/Dockerfile)
