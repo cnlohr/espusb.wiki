@@ -1,5 +1,5 @@
 ##Table of Content
-- [HID](https://github.com/cnlohr/espusb/wiki/Example-Projects#hid---an-example-usb-hid)
+- [Example Project - USB HID](https://github.com/cnlohr/espusb/wiki/Example-Projects#hid---an-example-usb-hid)
 
 
 ###HID - An Example USB HID
