@@ -1,13 +1,13 @@
 ##Table of Content
-- Getting Started with ESPUSB
-  - [Building the toolchain](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-the-toolchain)
-  - [Building under docker container](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-under-a-docker-container)
+- Building the toolchain
+  - [Building under Espressif SDK](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-the-toolchain)
+  - [Building under Docker container](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-under-a-docker-container)
 
-##Getting Started with ESPUSB
+##Building the toolchain
 
 This tutorial assumes that you haven't compiled your toolchains yet and it is a good start for new beginners. Also, this tutorial assumes that you're using Linux (in my case Ubuntu 16.04) but it should work on any Linux system.
 
-###Building the toolchain
+###Building under Espressif SDK
 
 This tutorial is taken from [https://github.com/pfalcon/esp-open-sdk](https://github.com/pfalcon/esp-open-sdk), please consider using their tutorial to build the complete toolchain, it provides more options like building SDK with less binary blobs. 
 
@@ -48,7 +48,7 @@ wget --content-disposition "http://bbs.espressif.com/download/file.php?id=1046"
 unzip ESP8266_NONOS_SDK_V1.5.1_16_01_08.zip
 ```
 
-## Building under a docker container
+### Building under a Docker container
 
 **First install Docker and git on your system (and updated)**
 
