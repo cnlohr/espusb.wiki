@@ -96,3 +96,11 @@ Other dockers:
 [Ubuntu docker, esp8266-docker-buildbox](https://github.com/zoobab/esp8266-docker-buildbox/blob/master/Dockerfile)
 [Ubuntu docker, vowstar](https://github.com/vowstar/esp8266)
 
+## Building esp82xx
+## Building espusb
+
+###Hardware Schematics diagram
+
+![ESPUSB minimal schematics](http://imgur.com/bLEFNSZ)
+
+## Run HID example
