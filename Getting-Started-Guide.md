@@ -101,6 +101,6 @@ Other dockers:
 
 ###Hardware Schematics diagram
 
-![ESPUSB minimal schematics](http://imgur.com/bLEFNSZ)
+![ESPUSB minimal schematics](https://github.com/leopck/espusb/blob/master/qwe.JPG)
 
 ## Run HID example
