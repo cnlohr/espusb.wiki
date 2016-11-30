@@ -51,46 +51,36 @@ wget --content-disposition "http://bbs.espressif.com/download/file.php?id=1046"
 unzip ESP8266_NONOS_SDK_V1.5.1_16_01_08.zip
 ```
 
-### Building under a Docker container
+### Building/flashing under a Docker container
 
 **First install Docker and git on your system (and updated)**
 
 [Ubuntu docker, docker-esp-sdk](https://github.com/T-vK/docker-esp-sdk)
 This one worked for me:
 
+Build the docker image (takes about 60-90 minutes)
 
-Place it in a docker
-
-```
- git clone https://github.com/T-vK/docker-esp-sdk.git
-
- cd docker-esp-sdk
-
- sudo docker build -t tavk/esp-sdk:0.1.0
-```
- 
-**Run it:**
-
-```
-docker run -it tavk/esp-sdk:0.1.0 bash
-```
-   
-  
-**Export the SDK var:**
-
-```
-export ESP_ROOT=/home/esp/esp-open-sdk/
+``` bash
+git clone https://github.com/T-vK/docker-esp-sdk.git
+cd docker-esp-sdk
+sudo docker build -t tavk/esp-sdk:0.1.0
 ```
 
+Instead of building it you could also just download it, if you trust the author:  
+`sudo docker pull tavk/esp-sdk`
+
+Now assuming that your esp is connected at `/dev/ttyUSB0` and you cloned the espusb project to `/home/debian/espusb`, you can build and flash espusb by simply running this command:  
+
+``` bash
+sudo docker run -t -i -u esp \
+--device=/dev/ttyUSB0 \
+-v /home/debian/espusb:/home/esp/shared_project \
+-e SDK_VERSION='1.5.3' \
+tavk/esp-sdk:0.1.0 \
+make ESP_ROOT=/home/esp/esp-open-sdk burn
 ```
-git clone https://github.com/cnlohr.git
-make all
-```
-  
-Replace "esp8266" with "/home/esp/" in the Makefile. I'm not sure, if it worked without editing it..
 
-
-
+You could of course put this long command in a bash script to make your life a bit easier.  
 
 Other dockers:
 [Ubuntu docker, esp8266-docker-buildbox](https://github.com/zoobab/esp8266-docker-buildbox/blob/master/Dockerfile)
