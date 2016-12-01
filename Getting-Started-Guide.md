@@ -176,6 +176,20 @@ make ESP_ROOT=/home/esp/esp-open-sdk burn
 
 You could of course put this long command in a bash script to make your life a bit easier.  
 
+To flash the web interface, you'll have to go inside the docker image as root (that won't be necessary anymore in the near future though):
+
+``` bash
+sudo docker run -t -i -u root \
+--device=/dev/ttyUSB0 \
+-v /home/debian/espusb:/home/esp/shared_project \
+-e SDK_VERSION='1.5.3' \
+tavk/esp-sdk:0.1.0 \
+bash
+apt-get install libusb-1.0-0-dev
+cd shared_project
+make ESP_ROOT=/home/esp/esp-open-sdk burnweb
+```
+
 Other dockers:
 [Ubuntu docker, esp8266-docker-buildbox](https://github.com/zoobab/esp8266-docker-buildbox/blob/master/Dockerfile)
 [Ubuntu docker, vowstar](https://github.com/vowstar/esp8266)
