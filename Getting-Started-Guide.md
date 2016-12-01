@@ -1,16 +1,28 @@
 ##Table of Content
-- Building the toolchain
-  - [Building under Espressif SDK](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-the-toolchain)
-  - [Building under Docker container](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#building-under-a-docker-container)
-- Building esp82xx
-- Building espusb
-- Run HID example
+- [Hardware schematic diagram](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#hardware-schematics-diagram)
+- [Building/Flashing using Espressif SDK](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#buildingflashing-using-espressif-sdk)
+  - [Building the toolchain](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#building-the-toolchain)
+  - [Building & flashing espusb](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#building--flashing-espusb)
+    - [Editing user.cfg](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#editing-the-usercfg)
+  - [Building website](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#building-website)
+  - [Flash website over to ESP](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#flashing-website-to-esp)
+- [Building/Flashing using Docker container](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#buildingflashing-under-a-docker-container)
+  - Install Docker and git
+  - Flash ESP8266
+- [Run HID example](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#)
+  - []()
 
-##Building the toolchain
+##Hardware Schematics diagram
+
+Below is the simplified version of the schematic diagram showing only the USB connection to the ESP8266.
+
+![ESPUSB minimal schematics](https://github.com/leopck/espusb/blob/master/qwe.JPG)
+
+##Building/Flashing using Espressif SDK
+
+###Building the toolchain
 
 This tutorial assumes that you haven't compiled your toolchains yet and it is a good start for new beginners. Also, this tutorial assumes that you're using Linux (in my case Ubuntu 16.04) but it should work on any Linux system.
-
-###Building under Espressif SDK
 
 This tutorial is taken from [https://github.com/pfalcon/esp-open-sdk](https://github.com/pfalcon/esp-open-sdk), please consider using their tutorial to build the complete toolchain, it provides more options like building SDK with less binary blobs. 
 
@@ -47,14 +59,93 @@ cd ..
 
 WARNING: ESPUSB doesn't work with ESP8266_NONOS_SDK v2.0 and above yet. Please download and use v1.5.4 and below.
 
-Download the ESP8266 nonos sdk v1.5.1 from espressif:
+Download the ESP8266 nonos sdk v1.5.1 from espressif & delete the sdk provided because the provided sdk is v2.0 and above:
 
 ```
+rm sdk
 wget --content-disposition "http://bbs.espressif.com/download/file.php?id=1046"
 unzip ESP8266_NONOS_SDK_V1.5.1_16_01_08.zip
 ```
 
-### Building/flashing under a Docker container
+Finally, enter esp-open-sdk and link the sdk v1.5.x back.
+
+```
+cd esp-open-sdk/
+ln -sf ../esp_iot_sdk_v1.5.1 sdk
+```
+
+### Building & flashing espusb
+
+Git clone recursive from the espusb project and enter 'espusb' folder
+
+```
+git clone --recursive https://github.com/cnlohr/espusb
+cd espusb
+```
+
+####Editing the user.cfg
+
+Inside the user.cfg file you'll need to 'take care' of several variables:
+- CHIP: 8266/8285
+- IP: IP of the ESP (default: 192.168.4.1)
+- PORT: the SERIAL port location of your ESP (default: /dev/ttyUSB0) check using dmesg
+- PAGE_OFFSET: size of memory allocated for website
+- SDK_DEFAULT: path location of your SDK (in our case: ~/esp8266/esp-open-sdk)
+- FWBURNFLAGS: speed in which esptool flashes the binary into your ESP. 
+- SDK: location of the SDK folder (default is commented, remove the '#' and change the directory to "$(HOME)/esp8266/esp_iot_sdk_v1.5.1"
+
+***
+
+(BEWARE: CP2102 cannot flash on default value of 1000000, please change into 115200 or 1500000 ISSUE: [https://github.com/cnlohr/espusb/issues/8](https://github.com/cnlohr/espusb/issues/8))
+
+***
+
+Finally, run make all to compile the binary.
+
+```
+export ESP_ROOT="~/esp8266/esp-open-sdk/" 
+make all
+make burn
+```
+
+### Building website
+
+DISCLAIMER: I am not sure if this is the proper method but this definitely works for me at least.
+
+Enter web directory and make it and then break once you start seeing Erase: 1 by hitting "Ctrl + C"
+```
+cd web
+make
+```
+
+--- wait till you see "Erase: 1" then hit Ctrl + C---
+
+```
+--- SAMPLE OUTPUT: ---
+tmp/index.html: 4608 (4608)
+tmp/menuinterface.js: 27648 (32256)
+tmp/main.js: 6400 (38656)
+tmp/jquery-2.1.4.min.js.gz: 29440 (68096)
+256 68096
+./pushtodev 192.168.4.1      65536      page.mpfs
+Erase: 1
+^CMakefile:30: recipe for target 'push' failed
+make: *** [push] Interrupt
+--- END of SAMPLE ---
+```
+
+You should now have a file called "page.mpfs" inside your web folder. If you have that, then you website has been compiled.
+
+### Flashing website to ESP
+
+Once you have compiled the website, just burn the website over by going back to the root directory and make burnweb.
+
+```
+cd ~/espusb
+make burnweb
+```
+
+## Building/flashing under a Docker container
 
 **First install Docker and git on your system (and updated)**
 
@@ -88,12 +179,5 @@ You could of course put this long command in a bash script to make your life a b
 Other dockers:
 [Ubuntu docker, esp8266-docker-buildbox](https://github.com/zoobab/esp8266-docker-buildbox/blob/master/Dockerfile)
 [Ubuntu docker, vowstar](https://github.com/vowstar/esp8266)
-
-## Building esp82xx
-## Building espusb
-
-###Hardware Schematics diagram
-
-![ESPUSB minimal schematics](https://github.com/leopck/espusb/blob/master/qwe.JPG)
 
 ## Run HID example
