@@ -67,7 +67,7 @@ sudo docker build -t tavk/esp-sdk:0.1.0
 ```
 
 Instead of building it you could also just download it, if you trust the author:  
-`sudo docker pull tavk/esp-sdk`
+`sudo docker pull tavk/esp-sdk:0.1.0`
 
 Now assuming that your esp is connected at `/dev/ttyUSB0` and you cloned the espusb project to `/home/debian/espusb`, you can build and flash espusb by simply running this command:  
 
