@@ -76,6 +76,12 @@ ln -sf ../esp_iot_sdk_v1.5.1 sdk
 
 ### Building & flashing espusb
 
+Install libusb dependency
+
+```
+sudo apt-get install libusb-1.0-0-dev
+```
+
 Git clone recursive from the espusb project and enter 'espusb' folder
 
 ```
@@ -112,10 +118,9 @@ make burn
 
 DISCLAIMER: I am not sure if this is the proper method but this definitely works for me at least.
 
-Enter web directory and make it and then break once you start seeing Erase: 1 by hitting "Ctrl + C"
+Run make netweb and then break once you start seeing Erase: 1 by hitting "Ctrl + C"
 ```
-cd web
-make
+make netweb
 ```
 
 --- wait till you see "Erase: 1" then hit Ctrl + C---
