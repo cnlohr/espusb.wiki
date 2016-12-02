@@ -57,7 +57,6 @@ git clone --recursive https://github.com/pfalcon/esp-open-sdk.git
 cd esp-open-sdk/
 make
 export PATH=~/esp8266/esp-open-sdk/xtensa-lx106-elf/bin:$PATH
-cd ..
 ```
 
 WARNING: ESPUSB doesn't work with ESP8266_NONOS_SDK v2.0 and above yet. Please download and use v1.5.4 and below.
@@ -66,6 +65,7 @@ Download the ESP8266 nonos sdk v1.5.1 from espressif & delete the sdk provided b
 
 ```
 rm sdk
+cd ..
 wget --content-disposition "http://bbs.espressif.com/download/file.php?id=1046"
 unzip ESP8266_NONOS_SDK_V1.5.1_16_01_08.zip
 ```
