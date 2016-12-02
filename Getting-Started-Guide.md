@@ -9,8 +9,11 @@
 - [Building/Flashing using Docker container](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide#buildingflashing-under-a-docker-container)
   - Install Docker and git
   - Flash ESP8266
-- [Run HID example](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#)
-  - []()
+- [Run HID example](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#run-hid-example)
+
+
+***
+
 
 ##Hardware Schematics diagram
 
