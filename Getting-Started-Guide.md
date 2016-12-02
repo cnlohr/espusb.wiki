@@ -200,3 +200,27 @@ Other dockers:
 [Ubuntu docker, vowstar](https://github.com/vowstar/esp8266)
 
 ## Run HID example
+
+Take a USB cable and connect your USB header that you made based on the hardware schematics diagram above. After connecting to your computer, you'll see an output that looks like this.
+
+```
+[32035.896810] usb 3-1: Product: ESPUSB2
+[32035.896816] usb 3-1: Manufacturer: CNLohr
+[32035.897447] usb 3-1: ep 0x81 - rounding interval to 64 microframes, ep desc says 80 microframes
+[32035.897463] usb 3-1: ep 0x82 - rounding interval to 64 microframes, ep desc says 80 microframes
+[32035.913561] input: CNLohr ESPUSB2 as /devices/pci0000:00/0000:00:1c.3/0000:09:00.0/usb3/3-1/3-1:1.0/0003:ABCD:8266.0006/input/input18
+[32035.914363] hid-generic 0003:ABCD:8266.0006: input,hidraw5: USB HID v1.10 Mouse [CNLohr ESPUSB2] on usb-0000:09:00.0-1/input0
+[32035.926449] input: CNLohr ESPUSB2 as /devices/pci0000:00/0000:00:1c.3/0000:09:00.0/usb3/3-1/3-1:1.1/0003:ABCD:8266.0007/input/input19
+[32036.026139] hid-generic 0003:ABCD:8266.0007: input,hidraw6: USB HID v1.10 Keyboard [CNLohr ESPUSB2] on usb-0000:09:00.0-1/input1
+```
+
+If you got this message that means it works and your computer managed to read the ESP as a USB device.
+
+Take your Android/PC/iPhone and open the WiFi settings and connect with your ESP device.
+ *TIPS: The SSID of your ESP should look something like this 'ESP_A52378'*
+
+Once connected, open your browser and surf into the IP address written inside your 'user.cfg'. By default it's ```192.168.4.1```.
+
+Once you're inside the website, you can tap onto the green zone to control the mouse and input your keyboard strokes.
+
+Enjoy.
