@@ -19,7 +19,7 @@
 
 Below is the simplified version of the schematic diagram showing only the USB connection to the ESP8266.
 
-![ESPUSB minimal schematics](https://github.com/leopck/espusb/blob/master/qwe.JPG)
+![ESPUSB minimal schematics](https://github.com/cnlohr/espusb/raw/master/basic-schematic.png)
 
 ##Building/Flashing using Espressif SDK
 
