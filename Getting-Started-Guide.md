@@ -121,7 +121,7 @@ PAGE_OFFSET  = 65536     # 1048576
 SDK_DEFAULT  = $(HOME)/esp8266/esp-open-sdk
 ESP_GCC_VERS = 4.8.5
 FWBURNFLAGS  = -b 1000000       #Change this to 115200 for CP2102
-SDK          = $(HOME)/esp8266/esp_iot_sdk_v1.5.2
+SDK          = $(HOME)/esp8266/esp_iot_sdk_v1.5.1
 
 OPTS += -DICACHE_FLASH
 #OPTS += -DVERIFY_FLASH_WRITE
