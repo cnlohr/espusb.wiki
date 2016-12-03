@@ -103,6 +103,39 @@ Inside the user.cfg file you'll need to 'take care' of several variables:
 - FWBURNFLAGS: speed in which esptool flashes the binary into your ESP. 
 - SDK: location of the SDK folder (default is commented, remove the '#' and change the directory to "$(HOME)/esp8266/esp_iot_sdk_v1.5.1"
 
+Sample of how user.cfg is configure for this.
+```
+###############################################################################
+# User Options
+###############################################################################
+
+#CHIP  = 8285
+CHIP  = 8266
+IP    = 192.168.4.1     # does not actually set the IP in firmware
+PORT  = /dev/ttyUSB0    # could also be /dev/ttyACM0
+WEB_PORT     = 80
+COM_PORT     = 7777
+BACKEND_PORT = 7878
+PAGE_OFFSET  = 65536     # 1048576
+
+SDK_DEFAULT  = $(HOME)/esp8266/esp-open-sdk
+ESP_GCC_VERS = 4.8.5
+FWBURNFLAGS  = -b 1000000       #Change this to 115200 for CP2102
+SDK          = $(HOME)/esp8266/esp_iot_sdk_v1.5.2
+
+OPTS += -DICACHE_FLASH
+#OPTS += -DVERIFY_FLASH_WRITE
+#OPTS += -DDEBUG
+#OPTS += -DFREQ=12500
+
+SLOWTICK_MS = 100
+
+PAGE_TITLE = esp8266 usb demo
+PAGE_SCRIPT = <script language="javascript" type="text/javascript" src=main.js></script>
+PAGE_HEADING = $(PAGE_TITLE)
+PAGE_INFO = <p>Welcome to the usb demo Web-based GUI.</p>
+```
+
 ***
 
 (BEWARE: CP2102 cannot flash on default value of 1000000, please change into 115200 or 1500000 ISSUE: [https://github.com/cnlohr/espusb/issues/8](https://github.com/cnlohr/espusb/issues/8))
