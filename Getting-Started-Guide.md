@@ -34,13 +34,7 @@ I used Ubuntu 16.04, so the installation
 ```
 $ sudo apt-get install make unrar autoconf automake libtool gcc g++ gperf \
     flex bison texinfo gawk ncurses-dev libexpat-dev python-dev python python-serial \
-    sed git unzip bash help2man wget bzip2
-```
-
-Later Debian/Ubuntu versions may require:
-
-```
-$ sudo apt-get install libtool-bin
+    sed git unzip bash help2man wget bzip2 libtool-bin
 ```
 
 Create an esp8266 folder, just to be neat:
