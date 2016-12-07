@@ -146,9 +146,16 @@ make burn
 
 ### Building website
 
-DISCLAIMER: I am not sure if this is the proper method but this definitely works for me at least.
+Ideally, the best way to flash the website would be to have the ESP8266 and the development PC to be in the same network. That way, whenever you run ```make netweb``` it'll flash over the WiFi to the ESP saving you time and effort from resetting the ESP.
 
-Run make netweb and then break once you start seeing Erase: 1 by hitting "Ctrl + C"
+**Case #1: If your ESP and development PC is in the same network**
+Run make netweb and it'll find the ip address based on what was set in user.cfg and flash to ESP.
+```
+make netweb
+```
+
+**Case #2: If your ESP and development PC is NOT in the same network**
+Run make netweb and then break once you start seeing Erase: 1 by hitting "Ctrl + C" to stop the program from attempting to flash over the network.
 ```
 make netweb
 ```
