@@ -1,4 +1,4 @@
-##Table of Content
+## Table of Content
 - [Hardware schematic diagram](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#hardware-schematics-diagram)
 - [Building/Flashing using Espressif SDK](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#buildingflashing-using-espressif-sdk)
   - [Building the toolchain](https://github.com/cnlohr/espusb/wiki/Getting-Started-Guide/#building-the-toolchain)
@@ -15,15 +15,15 @@
 ***
 
 
-##Hardware Schematics diagram
+## Hardware Schematics diagram
 
 Below is the simplified version of the schematic diagram showing only the USB connection to the ESP8266.
 
 ![ESPUSB minimal schematics](https://github.com/cnlohr/espusb/raw/master/basic-schematic.png)
 
-##Building/Flashing using Espressif SDK
+## Building/Flashing using Espressif SDK
 
-###Building the toolchain
+### Building the toolchain
 
 This tutorial assumes that you haven't compiled your toolchains yet and it is a good start for new beginners. Also, this tutorial assumes that you're using Linux (in my case Ubuntu 16.04) but it should work on any Linux system.
 
@@ -86,7 +86,7 @@ git clone --recursive https://github.com/cnlohr/espusb
 cd espusb
 ```
 
-####Editing the user.cfg
+#### Editing the user.cfg
 
 Inside the user.cfg file you'll need to 'take care' of several variables:
 - CHIP: 8266/8285
