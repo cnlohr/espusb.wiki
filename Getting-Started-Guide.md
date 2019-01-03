@@ -37,6 +37,12 @@ $ sudo apt-get install make unrar autoconf automake libtool gcc g++ gperf \
     sed git unzip bash help2man wget bzip2 libtool-bin
 ```
 
+Later Debian/Ubuntu versions may require:
+
+```
+$ sudo apt-get install libtool-bin
+```
+
 Create an esp8266 folder, just to be neat:
 
 ```
