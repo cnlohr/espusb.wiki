@@ -66,7 +66,7 @@ Download the ESP8266 nonos sdk v1.5.1 from espressif & delete the sdk provided b
 ```
 rm sdk
 cd ..
-wget --content-disposition "https://web.archive.org/web/20210224041715/https://bbs.espressif.com/download/file.php?id=1046"
+wget --content-disposition "http://bbs.espressif.com/download/file.php?id=1046"
 unzip ESP8266_NONOS_SDK_V1.5.1_16_01_08.zip
 ```
 
